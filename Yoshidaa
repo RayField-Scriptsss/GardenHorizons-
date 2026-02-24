@@ -1,0 +1,169 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Garden Horizons | Made by Yoshidaa",
+   LoadingTitle = "Garden Horizons",
+   LoadingSubtitle = "Made by Yoshidaa",
+   ConfigurationSaving = {
+      Enabled = false,
+   },
+   Discord = {
+      Enabled = false,
+   },
+   KeySystem = false,
+})
+
+
+
+local BuyTab = Window:CreateTab("Buy Seed", 4483362458)
+BuyTab:CreateSection("Seed Shop")
+
+local SelectedSeed = nil
+
+BuyTab:CreateDropdown({
+   Name = "Select Seed",
+   Options = {"Carrot Seed", "Tomato Seed", "Corn Seed", "Pumpkin Seed"},
+   CurrentOption = {"Carrot Seed"},
+   MultipleOptions = false,
+   Callback = function(Option)
+      SelectedSeed = Option[1]
+   end,
+})
+
+BuyTab:CreateButton({
+   Name = "Buy Selected Seed",
+   Callback = function()
+      if SelectedSeed then
+         Rayfield:Notify({
+            Title = "Buying Seed",
+            Content = "Attempting to buy "..SelectedSeed,
+            Duration = 3,
+         })
+
+         print("Buying:", SelectedSeed)
+         
+         local args = {
+[1] = "SeedShop",
+[2] = "Carrot Seed",
+[3] = "Corn Seed",
+  [4] = "Onion Seed",
+  [5] = "Strawberry Seed",
+  [6] = "Mushroom Seed",
+  [7] = "Beetroot Seed",
+  [8] = "Tomato Seed",
+  [9] = "Apple Seed",
+  [10] = "Rose Seed",
+  [11] = "Wheat Seed",
+  [12] = "Banana Seed",
+  [13] = "Plum Seed",
+  [14] = "Potato Seed",
+  [15] = "Cabbage Seed",
+  [16] = "Cherry Seed",
+     
+     
+    
+}
+
+game:GetService("ReplicatedStorage").RemoteEvents.PurchaseShopItem:InvokeServer(unpack(args))
+
+
+      else
+         Rayfield:Notify({
+            Title = "Error",
+            Content = "Please select a seed first!",
+            Duration = 3,
+         })
+      end
+   end,
+})
+
+
+local GearTab = Window:CreateTab("Buy Gears", 4483362458)
+GearTab:CreateSection("Gear Shop")
+
+local SelectedGear = nil
+
+GearTab:CreateDropdown({
+   Name = "Select Gear",
+   Options = {"Watering Can", "Sprinkler", "Super Hoe", "Golden Shovel"},
+   CurrentOption = {"Watering Can"},
+   MultipleOptions = false,
+   Callback = function(Option)
+      SelectedGear = Option[1]
+   end,
+})
+
+GearTab:CreateButton({
+   Name = "Buy Selected Gear",
+   Callback = function()
+      if SelectedGear then
+         Rayfield:Notify({
+            Title = "Buying Gear",
+            Content = "Attempting to buy "..SelectedGear,
+            Duration = 3,
+         })
+
+         print("Buying Gear:", SelectedGear)
+         local args = {
+[1] = "GearShop",
+[2] = "Wateringcan",
+[3] = "Corn Seed",
+     
+     
+    
+}
+
+game:GetService("ReplicatedStorage").RemoteEvents.PurchaseShopItem:InvokeServer(unpack(args))
+
+
+      else
+         Rayfield:Notify({
+            Title = "Error",
+            Content = "Please select a gear first!",
+            Duration = 3,
+         })
+      end
+   end,
+})
+
+
+
+local SellTab = Window:CreateTab("Auto Sell", 4483362458)
+SellTab:CreateSection("Auto Selling System")
+
+local AutoSellEnabled = false
+
+SellTab:CreateToggle({
+   Name = "Enable Auto Sell",
+   CurrentValue = false,
+   Callback = function(Value)
+      AutoSellEnabled = Value
+
+      if Value then
+         Rayfield:Notify({
+            Title = "Auto Sell",
+            Content = "Auto Sell Enabled (Logic not inserted)",
+            Duration = 3,
+         })
+      else
+         Rayfield:Notify({
+            Title = "Auto Sell",
+            Content = "Auto Sell Disabled",
+            Duration = 3,
+         })
+      end
+   end,
+})
+
+SellTab:CreateButton({
+   Name = "Sell All (Manual)",
+   Callback = function()
+      Rayfield:Notify({
+         Title = "Sell Items",
+         Content = "Manual Sell triggered (Add your legit logic)",
+         Duration = 3,
+      })
+
+      print("Manual Sell Triggered")
+   end,
+})
